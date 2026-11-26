@@ -1,0 +1,20 @@
+let lookback = 10m;
+let minFailures = 5;
+let failures = Syslog
+| where ProcessName == "sshd"
+| where SyslogMessage startswith "Invalid user"
+    or SyslogMessage matches regex @"^Connection (reset|closed) by authenticating user"
+    or SyslogMessage startswith "Failed password"
+    or SyslogMessage startswith "Failed publickey"
+| extend SourceIP = extract(@"(\d{1,3}(?:\.\d{1,3}){3}) port", 1, SyslogMessage)
+| project FailTime = TimeGenerated, Computer, SourceIP;
+let successes = Syslog
+| where ProcessName == "sshd" and SyslogMessage startswith "Accepted"
+| extend SourceIP = extract(@"from (\S+) port", 1, SyslogMessage)
+| extend LoginUser = extract(@"for (\S+) from", 1, SyslogMessage)
+| project SuccessTime = TimeGenerated, Computer, SourceIP, LoginUser;
+successes
+| join kind=inner failures on Computer, SourceIP
+| where FailTime between ((SuccessTime - lookback) .. SuccessTime)
+| summarize FailuresBeforeSuccess = count(), FirstFailure = min(FailTime), LastFailure = max(FailTime) by Computer, SourceIP, LoginUser, SuccessTime
+| where FailuresBeforeSuccess >= minFailures
