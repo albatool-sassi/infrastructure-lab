@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Engineering Status</title>
+  <style>
+    body { font-family: sans-serif; max-width: 640px; margin: 2rem auto; }
+    .ok { color: #1a7f37; font-weight: bold; }
+    .down { color: #b42318; font-weight: bold; }
+    td { padding: 4px 16px 4px 0; }
+  </style>
+</head>
+<body>
+  <h1>Engineering Status Page</h1>
+  <p>Web server (vm-web-01): <span class="ok">operational</span></p>
+  <h2>Backend API</h2>
+  <p>Status: <span id="api-state">checking...</span></p>
+  <table id="api-data"></table>
+  <script>
+    function row(label, value) {
+      const tr = document.createElement("tr");
+      for (const text of [label, value]) {
+        const td = document.createElement("td");
+        td.textContent = text;
+        tr.appendChild(td);
+      }
+      return tr;
+    }
+
+    async function refresh() {
+      const state = document.getElementById("api-state");
+      const table = document.getElementById("api-data");
+      try {
+        const r = await fetch("/api/status", { cache: "no-store" });
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        const d = await r.json();
+        state.textContent = "operational";
+        state.className = "ok";
+        table.replaceChildren(
+          row("Host", d.host),
+          row("Uptime (seconds)", d.uptime_seconds),
+          row("Load (1 min)", d.load_1min.toFixed(2)),
+          row("Disk used", d.disk_used_percent + "%"),
+          row("Checked (UTC)", d.time_utc)
+        );
+      } catch (e) {
+        state.textContent = "unreachable";
+        state.className = "down";
+        table.replaceChildren();
+      }
+    }
+
+    refresh();
+    setInterval(refresh, 5000);
+  </script>
+</body>
+</html>
