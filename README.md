@@ -90,4 +90,4 @@ I used an Azure free account, with $200 of credit for the first 30 days, and I d
 
 ## What is not in this repo
 
-No SSH keys, no `terraform.tfvars`, no Terraform state, and no subscription, tenant or user IDs. Where a screenshot showed one, I blurred it. A `terraform.tfvars.example` shows the values the Terraform expects.
+No SSH keys, no `terraform.tfvars`, no Terraform state, and no subscription, tenant or user IDs. Where a screenshot showed one, I covered it with a black box. A `terraform.tfvars.example` shows the values the Terraform expects.
