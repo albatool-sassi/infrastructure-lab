@@ -99,7 +99,7 @@ At this point the backend accepted anything from inside the network, because of 
 
 The deny rule matters. The built-in `AllowVnetInBound` rule at 65000 would otherwise let anything inside the network through. A deny at 4096 is checked first, so it overrides it.
 
-The source `168.63.129.16` looks odd. It is a platform address that Microsoft uses, and Bastion Developer connects from it. The usual advice to allow the Bastion subnet does not apply here, because Developer has no subnet of its own.
+The source `168.63.129.16` is a platform address that Microsoft uses, and Bastion Developer connects from it.
 
 ![nsg-backend inbound rules with 100, 110 and 4096 above the defaults](screenshots/S20-nsg-backend.png)
 
@@ -125,7 +125,7 @@ I first tried to put the deny at priority 90 and the portal refused, because cus
 
 **Symptoms.** On the web server, `curl` to `/api/status` returned `HTTP/1.1 504 Gateway Time-out`, which arrived after nginx's 3 second connect timeout. A direct `curl` to the backend timed out after 5 seconds.
 
-The error code already says something. A 502 or "connection refused" means the packet reached the backend and nothing was listening, which is a service problem. A 504 or a timeout means no answer ever came back, which points at the network.
+A 502 or "connection refused" means the packet reached the backend and nothing was listening, which is a service problem. A 504 or a timeout means no answer ever came back, which points at the network.
 
 ![the 504 and the timed-out curl](screenshots/S22-fault-symptoms.png)
 

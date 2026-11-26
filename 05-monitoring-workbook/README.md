@@ -2,8 +2,6 @@
 
 In Stage 2 I had to log in and read a file to find out the web server was down. This stage puts the same information on one page. I built an Azure Monitor workbook with four tiles, each answering a question I would ask first if something looked wrong.
 
-The workbook is saved in `rg-infra-lab` as **Infra Lab Operations**, with a heading, "Infra Lab – Operations Overview", above the tiles. The screenshots are dated 21/11/2026, from the hand-built version of the lab.
-
 ## The four tiles
 
 | Tile | Question it answers | Source |

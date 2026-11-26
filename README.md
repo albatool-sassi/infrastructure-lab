@@ -2,7 +2,7 @@
 
 I built this project to get hands-on with the infrastructure side of cloud work: networking, Linux administration, monitoring, access control and rebuilding an environment from code. I started with a network simulation in Packet Tracer, then built the same ideas in Azure, and finished by recreating the network and servers in Terraform.
 
-The scenario is an internal status page for an engineering team. It is small on purpose, so I could explain every part of it, and every firewall rule in terms of what the page actually needs.
+The scenario is an internal status page for an engineering team.
 
 ## What I built
 
@@ -56,12 +56,9 @@ These are covered in the stage READMEs. The ones I learned most from:
 - The first VM landed in an auto-created network instead of `vnet-lab`, and VMs cannot be moved between networks (Stage 1).
 - A VM deployment failed with `AllocationFailed`, and the failed VM would not delete cleanly (Stage 1).
 - A deny rule with a lower priority number than the allow rule took the status page down, and a 504 pointed to the network rather than the service (Stage 3).
-- My first guess at the SSH log wording was wrong, so I read the real log lines before writing any query (Stage 4).
 - The regional vCPU quota is 4, so the old VMs had to go before Terraform could create the new ones (Stage 8).
 
 ## Limitations
-
-I would rather list these than have someone find them.
 
 - HTTP only. The status page is served on port 80 with no TLS. For a real internal tool I would add a certificate and redirect HTTP to HTTPS.
 - Application setup was done by hand. Terraform builds the network and servers, but nginx, the API, the users and the cron job were set up manually, and I had to repeat that on the rebuilt VMs. Cloud-init or a configuration tool would fix this.

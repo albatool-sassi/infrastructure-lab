@@ -48,23 +48,23 @@ The denials name the exact permission that was missing. For `lab-reader` it was 
 
 ![lab-reader viewing the resources in rg-infra-lab](screenshots/S49.png)
 
-*`lab-reader` viewing the resources in `rg-infra-lab`.*
+*S49: `lab-reader` viewing the resources in `rg-infra-lab`.*
 
 ![the "Failed to restart virtual machine" error for lab-reader](screenshots/S50.png)
 
-*The "Failed to restart virtual machine" error for `lab-reader`.*
+*S50: The "Failed to restart virtual machine" error for `lab-reader`.*
 
 ![lab-vmops restarting vm-web-01 successfully](screenshots/S51.png)
 
-*`lab-vmops` restarting `vm-web-01` successfully.*
+*S51: `lab-vmops` restarting `vm-web-01` successfully.*
 
 ![the "Failed to create security rule" error for lab-vmops](screenshots/S52.png)
 
-*The "Failed to create security rule" error for `lab-vmops`.*
+*S52: The "Failed to create security rule" error for `lab-vmops`.*
 
 ## Reviewing it in the activity log
 
-I then looked at the activity log for `rg-infra-lab`. It shows the successful restart by `lab-vmops` and my two role assignments. It did not show the two denied attempts. The portal error messages in S50 and S52 are my evidence for the denials, not the log. I would want to look at how Azure records denied actions before relying on the activity log for that, for example by sending the log to Log Analytics.
+I then looked at the activity log for `rg-infra-lab`. It shows the successful restart by `lab-vmops` and my two role assignments. It did not show the two denied attempts as they weren't successful.
 
 ![the activity log for rg-infra-lab](screenshots/S53.png)
 

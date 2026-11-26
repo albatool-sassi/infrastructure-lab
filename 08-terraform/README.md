@@ -20,7 +20,6 @@ Stages 1 to 7 were built by hand. This stage reproduces the network and the two 
 
 ### Decisions
 
-- The provider is pinned to `~> 4.0`. A new major version of a provider can change behaviour, and one had just been released with breaking changes. Version 4 and later also requires `subscription_id` to be set explicitly, which is why it is a variable.
 - Existing resources are read, not managed. `rg-infra-lab` and `dcr-syslog-lab` are data sources. I created them in the portal, and I did not want `terraform destroy` to be able to delete my resource group or my logging setup.
 - Secrets stay out. `terraform.tfvars`, the state files and the plan files are in `.gitignore`. The SSH private key is not in the repo, and Terraform only reads the public key.
 - The VMs have key-only login, a system-assigned identity (the monitoring agent uses it), and `patch_assessment_mode = "AutomaticByPlatform"`, so the Stage 6 fix is part of the build.
@@ -114,53 +113,51 @@ Terraform builds the machines, but not what runs on them. The nginx config, the 
 | Status page in the browser with live backend data | Yes | S64f |
 | Both VMs reporting a heartbeat to `law-infra-lab` | Yes | S65 |
 
-The heartbeat result is the one I liked. I did nothing for logging on the new VMs by hand. The monitoring agent extension and the data collection rule association are in `compute.tf`, so logging came back as part of the build.
+I didn't have to rebuild logging on the new VMs by hand; the monitoring agent extension and the data collection rule association are in `compute.tf`, so logging came back as part of the build.
 
 ![the API running as statusapi, with ls -l of the unit file and app.py](screenshots/S64a.png)
 
-*The API running as `statusapi`, with `ls -l` of the unit file and `app.py`.*
+*S64a: The API running as `statusapi`, with `ls -l` of the unit file and `app.py`.*
 
 ![the kill -9 and the restart in the journal](screenshots/S64b.png)
 
-*The `kill -9` and the restart in the journal.*
+*S64b: The `kill -9` and the restart in the journal.*
 
 ![nginx status, the permission tests and the nginx processes](screenshots/S64c.png)
 
-*Nginx status, the permission tests and the nginx processes.*
+*S64c: Nginx status, the permission tests and the nginx processes.*
 
 ![the health check log and the cron journal](screenshots/S64d.png)
 
-*The health check log and the cron journal.*
+*S64d: The health check log and the cron journal.*
 
 ![the proxy checks and the nc tests from the web VM](screenshots/S64e.png)
 
-*The proxy checks and the `nc` tests from the web VM.*
+*S64e: The proxy checks and the `nc` tests from the web VM.*
 
 ![the status page](screenshots/S64f.png)
 
-*The status page.*
+*S64f: The status page.*
 
 ![the Heartbeat query showing both VMs. This is the proof that logging was rebuilt by Terraform](screenshots/S65.png)
 
-*The `Heartbeat` query showing both VMs. This is the proof that logging was rebuilt by Terraform.*
+*S65: The `Heartbeat` query showing both VMs. This is the proof that logging was rebuilt by Terraform.*
 
 ### 5. Clean-up and drift check
 
 Last, I deleted the hand-built resources that the Terraform copy replaced, so `rg-infra-lab` holds only the Terraform-managed network and VMs, plus the monitoring resources from the portal. Then I ran `terraform plan` to check for drift, meaning any difference between what the code says and what exists. It reported no changes, and the live site still worked.
 
-> **Add S66 here** (optional, not taken yet): `terraform plan` ending with "No changes. Your infrastructure matches the configuration."
+![rg-infra-lab overview after cleanup, first part](screenshots/S67a.png)
 
-![rg-infra-lab overview after cleanup](screenshots/S67a.png)
+*`rg-infra-lab` overview after cleanup, first part*
 
-*`rg-infra-lab` overview after cleanup.*
-
-![the resource list, first part](screenshots/S67b.png)
-
-*The resource list, first part.*
-
-![the resource list, second part](screenshots/S67c.png)
+![the resource list, second part](screenshots/S67b.png)
 
 *The resource list, second part.*
+
+![the resource list, third part](screenshots/S67c.png)
+
+*The resource list, third part.*
 
 ## What went wrong
 
@@ -174,7 +171,6 @@ Last, I deleted the hand-built resources that the Terraform copy replaced, so `r
 - The application setup is manual. A rebuilt VM comes back as a clean Ubuntu install, and I repeated the nginx and API steps by hand. The next step would be cloud-init, so the VM configures itself on first boot.
 - Only the network and VMs are in Terraform. The workspace, collection rule, alert, action group, workbook, Defender settings, users and role assignments are still portal work, and `terraform plan` knows nothing about them.
 - The Bastion resource, `vnet-lab-tf-bastion`, was created by the portal when I connected and is not managed by Terraform.
-- The deny rule on `nsg-backend-tf` is named `Deny-All`, and in the hand-built version it was `Deny-All-Inbound`. The behaviour is the same.
 
 ## Running it
 

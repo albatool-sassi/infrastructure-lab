@@ -93,7 +93,7 @@ I changed Backend-PC's address to 10.0.3.10 and left the mask and gateway alone.
 
 ### Fault C: ACL rules in the wrong order
 
-This one does not cause an outage. It opens a hole. I added a permit rule numbered 5, above the deny at 10:
+This time I added a permit rule numbered 5, above the deny at 10:
 
 ```
 ip access-list extended INTERNET-IN

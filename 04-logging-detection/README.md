@@ -8,7 +8,7 @@ The goal was to get SSH logs from both VMs into one place, work out from the rea
 
 | Piece | Detail |
 |---|---|
-| Workspace | `law-infra-lab`, Sweden Central, default pricing and 30-day retention |
+| Workspace | `law-infra-lab`, Sweden Central |
 | Collection rule | `dcr-syslog-lab`, Linux, Syslog facilities `auth`, `authpriv`, `cron` and `daemon` from Info up |
 | Agent | Azure Monitor Agent, installed on both VMs through the rule |
 | Alert rule | `ssh-burst-then-success`, severity 2 |
@@ -36,7 +36,7 @@ The goal was to get SSH logs from both VMs into one place, work out from the rea
 
 ## Reading the real log first
 
-A query is only as good as the log wording it matches, and most tutorials assume password logins. Azure's Ubuntu images only accept keys, so I generated some failed and successful logins against my own VM and read `/var/log/auth.log` before writing anything. I used usernames that do not exist (`baduser`, `admin`, `test`) with my valid key, so the server refuses them.
+My VMs only accept SSH keys, so I generated some failed and successful logins against my own VM and read `/var/log/auth.log` before writing anything. I used usernames that do not exist (`baduser`, `admin`, `test`) with my valid key, so the server refuses them.
 
 ![sudo grep sshd /var/log/auth.log](screenshots/S26-auth-log-raw.png)
 
@@ -48,8 +48,6 @@ What the log showed:
 - A failure for a user that exists looks different. Trying `root` or `azureuser` with no valid key gave `Connection reset by authenticating user <name> <ip> port <n> [preauth]`, with no "Invalid user" line.
 - A success is `Accepted publickey for azureuser from <ip> port <n> ssh2: ...`.
 - Two facilities matter. The main sshd lines arrive as `auth`, and the `pam_unix` session lines arrive as `authpriv`. Collecting only one would have missed half of it.
-
-My first guess at the wording was `Connection closed`, and the real line says `reset`. That is why I checked. The query accepts both anyway, since a client can end the connection either way.
 
 The agent only collects logs written after it is installed, so the first test logins never reached the workspace. I replayed the same test once data was flowing.
 
@@ -113,7 +111,7 @@ The alert rule runs the detection query as a custom log search.
 | Severity | 2 (Warning) |
 | Action | `ag-lab-email` |
 
-The 15 minute window is longer than the 10 minute lookback inside the query, so the whole pattern fits in one evaluation. I put the action group in Sweden Central rather than Global, so alert processing stays in the region with everything else. The portal's default for the region was East US, which would have been a pointless place for it.
+The 15 minute window is longer than the 10 minute lookback inside the query, so the whole pattern fits in one evaluation. I put the action group in Sweden Central rather than Global, so alert processing stays in the region with everything else.
 
 ![the alert rule overview](screenshots/S33-alert-rule.png)
 
@@ -136,7 +134,6 @@ To trigger it I ran six failed logins and then one successful login from my lapt
 - The IP pattern is IPv4 only.
 - Bastion logins to the backend all come from `168.63.129.16`, so failures there would be grouped under that single address.
 - It only watches SSH. Application and nginx logs are not collected.
-- Query links from the portal contain tenant and subscription IDs, so I did not use them here.
 
 ## Files
 

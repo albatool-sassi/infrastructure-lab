@@ -42,7 +42,7 @@ Each VM had five open recommendations:
 
 ## The fix
 
-I picked the first one. It is high severity, it is cheap to fix, and I could explain it: the VMs were not set to check for missing updates on a schedule. The recommendation names the property, `AssessmentMode`, which should be `AutomaticByPlatform`. That tells Azure to run the update assessment itself and report what is missing. It does not install anything.
+I picked the first one; it is high severity, it is cheap to fix, and I could explain it: the VMs were not set to check for missing updates on a schedule. The recommendation names the property, `AssessmentMode`, which should be `AutomaticByPlatform`. That tells Azure to run the update assessment itself and report what is missing.
 
 ![the recommendation page, with vm-web-01 and vm-backend-01 as the affected resources](screenshots/S42a.png)
 
@@ -74,7 +74,7 @@ The score moved a lot for one fix, and it does not move in step with the number 
 
 ## What I left open
 
-The remaining four recommendations on each VM are still open. Encryption at host needs a subscription feature to be enabled and the VM to be redeployed, and Azure Backup adds storage cost. I also did not need the Guest Configuration extension for anything in this project. I preferred a before and after that shows one change I understand over clearing the list without knowing what each item does.
+The remaining four recommendations on each VM are still open. Encryption at host needs a subscription feature to be enabled and the VM to be redeployed, and Azure Backup adds storage cost. I also did not need the Guest Configuration extension for anything in this project.
 
 The fix is also in Terraform now. The VMs in Stage 8 set `patch_assessment_mode = "AutomaticByPlatform"`, so a rebuilt VM does not bring the recommendation back.
 
