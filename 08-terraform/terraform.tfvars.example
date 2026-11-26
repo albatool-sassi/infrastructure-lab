@@ -1,0 +1,8 @@
+subscription_id = "00000000-0000-0000-0000-000000000000"
+my_ip           = "203.0.113.10"
+vm_size         = "Standard_B2ts_v2"
+image_publisher = "canonical"
+image_offer     = "ubuntu-24_04-lts"
+image_sku       = "server"
+os_disk_type    = "StandardSSD_LRS"
+admin_username  = "azureuser"
