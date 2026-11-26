@@ -1,0 +1,24 @@
+# Keys and secrets
+*.pem
+*.ppk
+*_key
+id_rsa*
+accounts.txt
+original*.txt
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan
+crash.log
+plan.txt
+
+# Unedited screenshots (they still show IDs, IPs and emails)
+screenshots-original/
+
+# OS and editor files
+Thumbs.db
+desktop.ini
+.DS_Store
