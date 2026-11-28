@@ -8,7 +8,9 @@ The scenario is an internal status page for an engineering team.
 
 Visitors reach a web server over HTTP. The web server passes requests for `/api/` to a small Flask API on a second server in a private subnet, and that API only accepts traffic from the web subnet. I log in to the web server over SSH from my own IP address, and to the backend through Azure Bastion. SSH logs from both servers go to a Log Analytics workspace, where a query and an alert watch for a burst of failed logins followed by a successful one.
 
-> **Add architecture diagram here** (made in Stage 9): web tier, backend tier, NAT gateway, Bastion Developer, and the log path into `law-infra-lab`.
+![Architecture overview: vm-web-01 and vm-backend-01 in two subnets with Bastion Developer and a NAT gateway, and the logging path from both VMs into law-infra-lab](diagrams/architecture-overview.png)
+
+*Architecture overview. The network is in the top half and the logging and detection path is underneath.*
 
 | Resource | Type | What it does |
 |---|---|---|

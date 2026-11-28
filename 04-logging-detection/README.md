@@ -2,7 +2,9 @@
 
 The goal was to get SSH logs from both VMs into one place, work out from the real log lines what a failed login looks like, and write a detection for a pattern that is more interesting than failed logins alone: a burst of failures followed by a success from the same address. That pattern is what a guessed or stolen credential looks like. I tied it to an email alert.
 
-> **Add logging path diagram here** (made in Stage 9): `vm-web-01` and `vm-backend-01` with Azure Monitor Agent, `dcr-syslog-lab`, `law-infra-lab`, `ssh-burst-then-success` and `ag-lab-email`.
+![Logging path from the Azure Monitor Agent on both VMs through dcr-syslog-lab and law-infra-lab to the ssh-burst-then-success alert and ag-lab-email](../diagrams/stage4-logging-path.png)
+
+*The logging path, from the Azure Monitor Agent on each VM to the email alert.*
 
 ## What I built
 

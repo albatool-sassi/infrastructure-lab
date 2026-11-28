@@ -4,7 +4,9 @@ This is the main stage. I added a private backend, gave it a way out to the inte
 
 The scenario is an internal status page. The web server shows its own status, and asks a small API on the backend for the rest.
 
-> **Add architecture diagram here** (made in Stage 9): `vm-web-01` in `snet-web`, `vm-backend-01` in `snet-backend`, `natgw-lab`, Bastion Developer, `nsg-web` and `nsg-backend`.
+![vm-web-01 in snet-web and vm-backend-01 in snet-backend, with nsg-web, nsg-backend, natgw-lab and Bastion Developer](../diagrams/stage3-network.png)
+
+*The two-tier network. The backend has no public IP and is reached only from the web subnet and through Bastion.*
 
 ## Design
 
